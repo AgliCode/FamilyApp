@@ -1,18 +1,65 @@
-function LoginPage(){
-    const [login, setLogin] = useState("");
+
+import { useState } from "react";
+import { useAuth } from "../../context/AuthContext";
+
+function Login() {
+    const { user, login, logout } = useAuth();
+
+    const [loginValue, setLoginValue] = useState("");
     const [password, setPassword] = useState("");
+    const [error, setError] = useState("");
+
+    const handleLogin = async (e) => {
+        e.preventDefault();
+        setError("");
+
+        try {
+            const response = await fetch("http://localhost:5209/api/auth/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    login: loginValue,
+                    password: password
+                })
+            });
+
+            if (!response.ok) {
+                setError("Nieprawidłowy login lub hasło.");
+                return;
+            }
+
+            const userData = await response.json();
+            login(userData);
+
+            setPassword("");
+        } catch (error) {
+            setError("Nie udało się połączyć z serwerem.");
+        }
+    };
+
+    if (user) {
+        return (
+            <div>
+                <h2>Witaj {user.firstName}!</h2>
+                <p>Twoja rola to: {user.role}</p>
+                <button onClick={logout}>Wyloguj</button>
+            </div>
+        );
+    }
 
     return (
         <div>
-            <h1>Zaloguj się</h1>
+            <h2>Logowanie</h2>
 
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleLogin}>
                 <div>
                     <label>Login:</label>
                     <input
                         type="text"
-                        value={login}
-                        onChange={(e) => setLogin(e.target.value)}
+                        value={loginValue}
+                        onChange={(e) => setLoginValue(e.target.value)}
                         required
                     />
                 </div>
@@ -23,14 +70,16 @@ function LoginPage(){
                         type="password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        minLength={6}
                         required
                     />
                 </div>
 
-                <button type="submit">Zaloguj się</button>
+                <button type="submit">Zaloguj</button>
             </form>
+
+            {error && <p>{error}</p>}
         </div>
-    )
+    );
 }
-export default LoginPage;
+
+export default Login;
