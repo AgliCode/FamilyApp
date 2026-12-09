@@ -1,13 +1,11 @@
 
 import { useState } from "react";
 
-function App() {
+function RegisterPage() {
     const [login, setLogin] = useState("");
     const [firstName, setFirstName] = useState("");
     const [password, setPassword] = useState("");
     const [role, setRole] = useState("Child");
-
-    const [message, setMessage] = useState("");
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -30,11 +28,7 @@ function App() {
             const data = await response.json();
 
             if (!response.ok) {
-                setMessage(
-                    typeof data === "string"
-                        ? data
-                        : data.title || "Nie udało się dodać użytkownika."
-                );
+                
                 return;
             }
 
@@ -45,7 +39,7 @@ function App() {
             setPassword("");
             setRole("Child");
         } catch {
-            setMessage("Nie udało się połączyć z serwerem.");
+            
         }
     };
 
@@ -98,10 +92,8 @@ function App() {
 
                 <button type="submit">Dodaj użytkownika</button>
             </form>
-
-            <p>{message}</p>
         </div>
     );
 }
 
-export default App;
+export default RegisterPage;
