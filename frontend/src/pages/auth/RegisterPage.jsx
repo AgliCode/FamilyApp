@@ -9,7 +9,6 @@ function RegisterPage() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        setMessage("");
 
         try {
             const response = await fetch("http://localhost:5209/api/users", {
@@ -32,7 +31,6 @@ function RegisterPage() {
                 return;
             }
 
-            setMessage("Użytkownik został dodany!");
 
             setLogin("");
             setFirstName("");
