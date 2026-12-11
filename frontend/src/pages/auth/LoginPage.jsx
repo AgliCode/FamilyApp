@@ -1,8 +1,10 @@
 
 import { useState } from "react";
 import { useAuth } from "../../context/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 function Login() {
+    const navigate = useNavigate();
     const { user, login, logout } = useAuth();
 
     const [loginValue, setLoginValue] = useState("");
@@ -34,20 +36,19 @@ function Login() {
             login(userData);
 
             setPassword("");
+
+            if (userData.role === "Parent") {
+                navigate("/parent");
+            } else if (userData.role === "Child") {
+                navigate("/child");
+            }
+            
         } catch (error) {
             setError("Nie udało się połączyć z serwerem.");
         }
     };
 
-    if (user) {
-        return (
-            <div>
-                <h2>Witaj {user.firstName}!</h2>
-                <p>Twoja rola to: {user.role}</p>
-                <button onClick={logout}>Wyloguj</button>
-            </div>
-        );
-    }
+    
 
     return (
         <div>
