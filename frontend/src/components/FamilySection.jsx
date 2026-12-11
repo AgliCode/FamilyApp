@@ -1,15 +1,46 @@
 
 import { useAuth } from "../context/AuthContext";
+import { useState, useEffect } from "react";
 
-function FamilySection({
-    familyName,
-    members,
-    hasFamily,
-    loading,
-    onInviteClick
-}) {
+function FamilySection({ onInviteClick }) {
     const { user } = useAuth();
+    const [familyName, setFamilyName] = useState("");
+    const [members, setMembers] = useState([]);
+    const [hasFamily, setHasFamily] = useState(false);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+
     const isParent = user.role === "Parent";
+
+    useEffect(() => {
+        const fetchFamily = async () => {
+            try {
+                const response = await fetch(
+                    `http://localhost:5209/api/families/user/${user.id}`
+                );
+
+                if (!response.ok) {
+                    throw new Error();
+                }
+
+                const data = await response.json();
+
+                setHasFamily(data.hasFamily);
+
+                if (data.hasFamily) {
+                    setFamilyName(data.family.name);
+                    setMembers(data.members);
+                }
+            } catch {
+                setError("Nie udało się pobrać danych rodziny.");
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchFamily();
+    }, [user.id]);
+
 
     return (
         <section>

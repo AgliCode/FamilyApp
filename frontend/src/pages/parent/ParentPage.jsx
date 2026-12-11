@@ -3,9 +3,13 @@ import { useState, useEffect } from "react";
 import { useAuth } from "../../context/AuthContext";
 import InvitationsSection from "../../components/InvitationsSection";
 import FamilySection from "../../components/FamilySection";
+import ChoreFormPopup from "../../components/Parent/ChoreFormPopup";
+import ChoresSection from "../../components/ChoresSection";
 
 function ParentPage() {
     const { user } = useAuth();
+
+    const [showChorePopup, setShowChorePopup] = useState(false);
 
     const [familyName, setFamilyName] = useState("");
     const [members, setMembers] = useState([]);
@@ -179,13 +183,27 @@ function ParentPage() {
         <div>
             <h1>Witaj! Strona rodzica</h1>
 
-            <FamilySection
-                familyName={familyName}
-                members={members}
-                hasFamily={hasFamily}
-                loading={loading}
-                onInviteClick={openInvitePopup}
-            />
+            <FamilySection onInviteClick={openInvitePopup} />
+
+            {hasFamily && (
+                <section>                    
+                    <ChoresSection />
+
+                    <button onClick={() => setShowChorePopup(true)}>
+                        Dodaj nowy obowiązek
+                    </button>
+                </section>
+            )}
+
+            {showChorePopup && (
+                <ChoreFormPopup
+                    members={members}
+                    onClose={() => setShowChorePopup(false)}
+                    onCreated={() => {
+                        console.log("Dodano nowy obowiązek.");
+                    }}
+                />
+            )}
 
             
             {showInvitePopup && (
@@ -285,6 +303,7 @@ function ParentPage() {
             {message && <p>{message}</p>}
             {error && <p>{error}</p>}
             <InvitationsSection />
+            
         </div>
     );
 }

@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { useAuth } from "../../context/AuthContext";
 import InvitationsSection from "../../components/InvitationsSection";
 import FamilySection from "../../components/FamilySection";
+import ChoresSection from "../../components/ChoresSection";
 function ChildPage() {
     const { user } = useAuth();
     
@@ -55,12 +56,8 @@ function ChildPage() {
             <h1>Witaj! Strona dziecka</h1>
             <InvitationsSection />
 
-            <FamilySection
-                familyName={familyName}
-                members={members}
-                hasFamily={hasFamily}
-                loading={loading}
-            />
+            <FamilySection />
+            <ChoresSection />
         </div>
     );
 }

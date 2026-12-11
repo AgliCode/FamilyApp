@@ -51,6 +51,35 @@ public class DatabaseInitializer
                 FOREIGN KEY (InvitedByUserId) REFERENCES Users(Id)
             );
 
+            CREATE TABLE IF NOT EXISTS Chores (
+                Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                Name TEXT NOT NULL,
+                Description TEXT,
+                Points INTEGER NOT NULL CHECK (Points >= 0),
+                FamilyId INTEGER NOT NULL,
+                AssignedToUserId INTEGER,
+                CreatedByUserId INTEGER NOT NULL,
+                IsActive INTEGER NOT NULL DEFAULT 1,
+                Frequency TEXT NOT NULL DEFAULT 'Once'
+                CHECK (Frequency IN ('Once', 'Daily', 'Weekly', 'Monthly')),
+
+                FOREIGN KEY (FamilyId) REFERENCES Families(Id),
+                FOREIGN KEY (AssignedToUserId) REFERENCES Users(Id),
+                FOREIGN KEY (CreatedByUserId) REFERENCES Users(Id)
+            );
+
+            CREATE TABLE IF NOT EXISTS ChoreHistory (
+                Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                ChoreId INTEGER NOT NULL,
+                ChildId INTEGER NOT NULL,
+                ChoreName TEXT NOT NULL,
+                Points INTEGER NOT NULL,
+                CompletedAt TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+                FOREIGN KEY (ChoreId) REFERENCES Chores(Id),
+                FOREIGN KEY (ChildId) REFERENCES Users(Id)
+            );
+
         """;
 
         await using var connection = _database.CreateConnection();
