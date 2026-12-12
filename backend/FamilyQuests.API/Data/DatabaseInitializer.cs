@@ -61,7 +61,7 @@ public class DatabaseInitializer
                 CreatedByUserId INTEGER NOT NULL,
                 IsActive INTEGER NOT NULL DEFAULT 1,
                 Frequency TEXT NOT NULL DEFAULT 'Once'
-                CHECK (Frequency IN ('Once', 'Daily', 'Weekly', 'Monthly')),
+                    CHECK (Frequency IN ('Once', 'Daily', 'Weekly', 'Monthly')),
 
                 FOREIGN KEY (FamilyId) REFERENCES Families(Id),
                 FOREIGN KEY (AssignedToUserId) REFERENCES Users(Id),
@@ -78,6 +78,43 @@ public class DatabaseInitializer
 
                 FOREIGN KEY (ChoreId) REFERENCES Chores(Id),
                 FOREIGN KEY (ChildId) REFERENCES Users(Id)
+            );
+
+            CREATE TABLE IF NOT EXISTS Rewards (
+                Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                Name TEXT NOT NULL,
+                Description TEXT,
+                Points INTEGER NOT NULL CHECK (Points > 0),
+                FamilyId INTEGER NOT NULL,
+                IsActive INTEGER NOT NULL DEFAULT 1,
+
+                FOREIGN KEY (FamilyId) REFERENCES Families(Id)
+            );
+
+            CREATE TABLE IF NOT EXISTS RewardRedemptions (
+                Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                RewardId INTEGER NOT NULL,
+                ChildId INTEGER NOT NULL,
+                PointsSpent INTEGER NOT NULL CHECK (PointsSpent > 0),
+                Status TEXT NOT NULL DEFAULT 'Pending'
+                    CHECK (Status IN ('Pending', 'Approved', 'Rejected')),
+                RequestedAt TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                CompletedAt TEXT,
+
+                FOREIGN KEY (RewardId) REFERENCES Rewards(Id),
+                FOREIGN KEY (ChildId) REFERENCES Users(Id)
+            );
+
+            CREATE TABLE IF NOT EXISTS PointsTransactions (
+                Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                UserId INTEGER NOT NULL,
+                Points INTEGER NOT NULL CHECK (Points <> 0),
+                Description TEXT NOT NULL,
+                CreatedByUserId INTEGER,
+                CreatedAt TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+                FOREIGN KEY (UserId) REFERENCES Users(Id),
+                FOREIGN KEY (CreatedByUserId) REFERENCES Users(Id)
             );
 
         """;

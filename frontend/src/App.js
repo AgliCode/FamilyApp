@@ -14,8 +14,6 @@ function App() {
             <nav>
                 <Link to="/login">Logowanie</Link>{" | "}
                 <Link to="/register">Rejestracja</Link>{" | "}
-                <Link to="/parent">Rodzic</Link>{" | "}
-                <Link to="/child">Dziecko</Link>
             </nav>
 
             <Routes>
