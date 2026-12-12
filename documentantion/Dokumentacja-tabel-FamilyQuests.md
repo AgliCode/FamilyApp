@@ -165,7 +165,7 @@ go podjąć.
 `IsActive` pozwala wyłączyć obowiązek bez usuwania go z bazy i bez
 utraty historii wcześniejszych wykonań.
 
-### 4.6. ChoreAssignments -- realizacje obowiązków
+### 4.6. ChoreHistory -- realizacje obowiązków
 
 Tabela przechowuje konkretne wykonania obowiązków przez dzieci.
 
@@ -179,13 +179,9 @@ Tabela przechowuje konkretne wykonania obowiązków przez dzieci.
   `ChildId`                           ID dziecka, które ma wykonać lub
                                       wykonało obowiązek
 
-  `Status`                            Status realizacji: `ToDo` albo
-                                      `Completed`
-
-  `DueDate`                           Data, na którą przypada wykonanie
-
   `CompletedAt`                       Data wykonania; może być pusta
                                       (`NULL`) przed wykonaniem
+  `Points`                            Liczba punktów któe dostało dziecko za zadanie
   -----------------------------------------------------------------------
 
 **Do czego służy?**

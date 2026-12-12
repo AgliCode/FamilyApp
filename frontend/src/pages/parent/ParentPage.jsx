@@ -5,11 +5,14 @@ import InvitationsSection from "../../components/InvitationsSection";
 import FamilySection from "../../components/FamilySection";
 import ChoreFormPopup from "../../components/Parent/ChoreFormPopup";
 import ChoresSection from "../../components/ChoresSection";
+import RewardsSection from "../../components/RewardsSection";
+import RewardFormPopup from "../../components/Parent/RewardFormPopup";
 
 function ParentPage() {
     const { user } = useAuth();
 
     const [showChorePopup, setShowChorePopup] = useState(false);
+    const [showRewardPopup, setShowRewardPopup] = useState(false);
 
     const [familyName, setFamilyName] = useState("");
     const [members, setMembers] = useState([]);
@@ -192,6 +195,18 @@ function ParentPage() {
                     <button onClick={() => setShowChorePopup(true)}>
                         Dodaj nowy obowiązek
                     </button>
+
+                    <RewardsSection/>
+                    <button onClick={() => setShowRewardPopup(true)}>
+                        Dodaj nową nagrodę
+                    </button>
+
+                    {showRewardPopup && (
+                    <RewardFormPopup
+                        onClose={() => setShowRewardPopup(false)}
+                        onCreated={() => window.location.reload()}
+                    />
+                    )}
                 </section>
             )}
 
@@ -297,12 +312,15 @@ function ParentPage() {
 
                         <button type="submit">Utwórz rodzinę</button>
                     </form>
+
+             
                 </div>
             )}
 
             {message && <p>{message}</p>}
             {error && <p>{error}</p>}
             <InvitationsSection />
+            
             
         </div>
     );

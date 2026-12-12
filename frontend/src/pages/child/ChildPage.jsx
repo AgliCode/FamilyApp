@@ -4,6 +4,7 @@ import { useAuth } from "../../context/AuthContext";
 import InvitationsSection from "../../components/InvitationsSection";
 import FamilySection from "../../components/FamilySection";
 import ChoresSection from "../../components/ChoresSection";
+import RewardsSection from "../../components/RewardsSection";
 function ChildPage() {
     const { user } = useAuth();
     
@@ -58,6 +59,7 @@ function ChildPage() {
 
             <FamilySection />
             <ChoresSection />
+            <RewardsSection />
         </div>
     );
 }
