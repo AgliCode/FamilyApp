@@ -9,7 +9,6 @@ public class Chore
     public int Points { get; set; }
     public int FamilyId { get; set; }
     public int? AssignedToUserId { get; set; }
-    public int CreatedByUserId { get; set; }
     public bool IsActive { get; set; }
     public string Frequency { get; set; } = "Once";
 }

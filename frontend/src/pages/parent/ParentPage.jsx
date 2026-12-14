@@ -7,6 +7,7 @@ import ChoreFormPopup from "../../components/Parent/ChoreFormPopup";
 import ChoresSection from "../../components/ChoresSection";
 import RewardsSection from "../../components/RewardsSection";
 import RewardFormPopup from "../../components/Parent/RewardFormPopup";
+import AccountSettingsSection from "../../components/AccountSettingsSection";
 
 function ParentPage() {
     const { user } = useAuth();
@@ -30,6 +31,7 @@ function ParentPage() {
     const [familyId, setFamilyId] = useState(null);
 
     const fetchFamily = async () => {
+        if (!user) return;
         try {
             setLoading(true);
 
@@ -62,8 +64,10 @@ function ParentPage() {
     };
 
     useEffect(() => {
-        fetchFamily();
-    }, [user.id]);
+        if (user) {
+            fetchFamily();
+        }
+    }, [user?.id]);
 
     const handleCreateFamily = async (e) => {
         e.preventDefault();
@@ -181,10 +185,13 @@ function ParentPage() {
         }
     };
 
-
+    if (!user) {
+        return null;
+    }
     return (
         <div>
             <h1>Witaj! Strona rodzica</h1>
+            <AccountSettingsSection/>
 
             <FamilySection onInviteClick={openInvitePopup} />
 

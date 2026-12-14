@@ -58,14 +58,12 @@ public class DatabaseInitializer
                 Points INTEGER NOT NULL CHECK (Points >= 0),
                 FamilyId INTEGER NOT NULL,
                 AssignedToUserId INTEGER,
-                CreatedByUserId INTEGER NOT NULL,
                 IsActive INTEGER NOT NULL DEFAULT 1,
                 Frequency TEXT NOT NULL DEFAULT 'Once'
                     CHECK (Frequency IN ('Once', 'Daily', 'Weekly', 'Monthly')),
 
                 FOREIGN KEY (FamilyId) REFERENCES Families(Id),
-                FOREIGN KEY (AssignedToUserId) REFERENCES Users(Id),
-                FOREIGN KEY (CreatedByUserId) REFERENCES Users(Id)
+                FOREIGN KEY (AssignedToUserId) REFERENCES Users(Id)
             );
 
             CREATE TABLE IF NOT EXISTS ChoreHistory (

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FamilyQuests.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1a0f0ed6a7d654e20a6273e7368f41647b5a2a5c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9a42f36fe8bafea9d041fa37bcc12843ffc0526a")]
 [assembly: System.Reflection.AssemblyProductAttribute("FamilyQuests.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FamilyQuests.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

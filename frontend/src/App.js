@@ -17,6 +17,7 @@ function App() {
             </nav>
 
             <Routes>
+                <Route path="/" element={null} />
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/register" element={<RegisterPage />} />
                 <Route path="/parent" element={<ParentPage />} />

@@ -145,7 +145,8 @@ public async Task<IActionResult> GetUserFamily(int userId)
         Family = new
         {
             family.Id,
-            family.Name
+            family.Name,
+            family.CreatedByUserId
         },
         Members = members
     });

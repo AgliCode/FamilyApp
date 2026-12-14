@@ -77,7 +77,6 @@ public class ChoresController : ControllerBase
                 Points,
                 FamilyId,
                 AssignedToUserId,
-                CreatedByUserId,
                 Frequency
             )
             VALUES (
@@ -86,7 +85,6 @@ public class ChoresController : ControllerBase
                 @Points,
                 @FamilyId,
                 @AssignedToUserId,
-                @CreatedByUserId,
                 'Once'
             );
 
@@ -101,8 +99,7 @@ public class ChoresController : ControllerBase
                 Description = request.Description,
                 request.Points,
                 FamilyId = familyId,
-                request.AssignedToUserId,
-                request.CreatedByUserId
+                request.AssignedToUserId
             });
 
         return Ok(new
@@ -127,7 +124,6 @@ public class ChoresController : ControllerBase
                 c.Frequency,
                 c.FamilyId,
                 c.AssignedToUserId,
-                c.CreatedByUserId,
                 c.IsActive,
                 assignedUser.FirstName AS AssignedToFirstName
             FROM Chores c
